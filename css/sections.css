@@ -22,11 +22,13 @@ main section {
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--font-body);
   color: var(--color-text);
   background: var(--color-bg);
@@ -787,7 +789,8 @@ ul {
 .project-thumb {
   display: block;
   width: 100%;
-  height: 100%;
+  height: 0;
+  min-height: 100%;
   object-fit: cover;
   object-position: center top;
 }
@@ -856,6 +859,105 @@ ul {
   margin-top: 24px;
 }
 
+/* 프로젝트 슬라이더 */
+.project-slider {
+  position: relative;
+  display: flow-root;
+}
+
+.project-viewport {
+  overflow: hidden;
+  padding: 24px 56px 80px;
+  margin: -24px -56px -80px;
+}
+
+.project-list {
+  display: flex;
+  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+.project-list > .project-card {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.project-list > .project-card:not(.is-active) {
+  visibility: hidden;
+  transition: visibility 0s linear 0.8s;
+}
+
+.project-list.no-anim,
+.project-list.no-anim > .project-card {
+  transition: none !important;
+}
+
+.project-list.scrub {
+  transition: transform 0.25s ease-out;
+}
+
+.project-list.scrub.glide {
+  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 52px;
+  height: 92px;
+  margin-top: -46px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.slider-btn svg {
+  width: 42px;
+  height: 80px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.28)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.18));
+  transition: filter 0.2s ease;
+}
+
+.slider-btn:hover svg {
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.4)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
+}
+
+.slider-prev {
+  left: 0;
+}
+
+.slider-next {
+  right: 0;
+}
+
+/* 큰 화면에서는 스크롤을 내리면 프로젝트가 고정된 채 다음 슬라이드로 넘어감 */
+@media (min-width: 861px) and (min-height: 560px) {
+  .my-projects {
+    height: calc(100vh + 40vh + (var(--slides, 1) - 1) * 140vh + 70vh);
+    padding: 0;
+  }
+
+  .my-projects .section-inner {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding-top: 56px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
 /* 태블릿 화면 대응 */
 @media (max-width: 860px) {
   .about-inner {
@@ -904,6 +1006,8 @@ ul {
   }
 
   .project-thumb {
+    height: auto;
+    min-height: 0;
     aspect-ratio: 16 / 9;
   }
 }
@@ -963,6 +1067,17 @@ ul {
 
   .project-body {
     padding: 28px;
+  }
+
+  .slider-btn {
+    width: 38px;
+    height: 72px;
+    margin-top: -36px;
+  }
+
+  .slider-btn svg {
+    width: 30px;
+    height: 64px;
   }
 
   .project-links {

@@ -180,10 +180,54 @@
 
         <h2 class="section-title reveal-scale">MY PROJECTS</h2>
 
-        <ul class="project-list">
+        <div class="project-slider" id="project-slider">
+
+          <button class="slider-btn slider-prev" type="button" aria-label="이전 프로젝트"><svg viewBox="0 0 48 96" aria-hidden="true"><path d="M36 8L10 48L36 88"/></svg></button>
+
+          <div class="project-viewport">
+            <ul class="project-list">
           <li class="project-card reveal-scale">
 
-            <img class="project-thumb" src="images/tails-preview.png" alt="Tails 서비스 화면">
+            <img class="project-thumb" src="images/mealgram-preview.jpg" decoding="async" alt="mealgram 서비스 화면">
+
+            <div class="project-body">
+
+              <div class="project-text">
+
+                <h4>mealgram</h4>
+
+                <p>신체 정보와 내 재료로 영양 기준에 맞는 식단을 추천해 주는 사이트</p>
+
+                <ul class="project-stack stagger">
+                  <li>Java</li>
+                  <li>Spring Boot</li>
+                  <li>React</li>
+                  <li>PostgreSQL</li>
+                  <li>Redis</li>
+                </ul>
+
+                <ul class="project-features stagger">
+                  <li>규칙 기반 요리 조합 식단 추천, 한국인 영양소 섭취기준 검증</li>
+                  <li>OpenAI 식단 후보 선택과 이름 작성, 실패 시 규칙 후보로 대체</li>
+                  <li>JWT Access/Refresh 토큰 인증, 이메일 인증번호 회원가입</li>
+                  <li>Redis 기반 인증번호와 호출 제한 관리</li>
+                  <li>장보기 목록 계산, 내 식단 저장</li>
+                </ul>
+
+                <div class="project-links">
+                  <a class="btn btn-primary" href="https://github.com/hg-proj/mealgram" target="_blank" rel="noopener">GitHub</a>
+                  <a class="btn btn-outline" href="https://mealgram.site/" target="_blank" rel="noopener">mealgram 배포</a>
+                  <a class="btn btn-outline" href="https://hg-proj.github.io/mealgram/gallery/" target="_blank" rel="noopener">화면 UI 사진</a>
+                </div>
+
+              </div>
+
+            </div>
+
+          </li>
+          <li class="project-card reveal-scale">
+
+            <img class="project-thumb" src="images/tails-preview.png" decoding="async" alt="Tails 서비스 화면">
 
             <div class="project-body">
 
@@ -203,15 +247,15 @@
 
                 <ul class="project-features stagger">
                   <li>JWT Access/Refresh 토큰 인증</li>
-                  <li>카카오·구글·네이버 OAuth2 소셜 로그인</li>
-                  <li>게시판 CRUD, 좋아요·북마크, 무한 depth 대댓글</li>
+                  <li>카카오, 구글, 네이버 OAuth2 소셜 로그인</li>
+                  <li>게시판 CRUD, 좋아요와 북마크, 무한 depth 대댓글</li>
                   <li>반려동물 등록 CRUD</li>
                   <li>이벤트 기반 알림 + FCM 웹 푸시</li>
                 </ul>
 
                 <div class="project-links">
                   <a class="btn btn-primary" href="https://github.com/tailsProject/Tails" target="_blank" rel="noopener">GitHub</a>
-                  <a class="btn btn-outline" href="https://mytails.site/" target="_blank" rel="noopener">Tails 배포</a>
+                  <a class="btn btn-outline" href="https://pet-tails.website/" target="_blank" rel="noopener">Tails 배포</a>
                   <a class="btn btn-outline" href="https://1drv.ms/p/c/cb606d7905de5b70/IQCaFAmMqaq5Sb5k4il69t94AagbC5igiFhjkSEEgAYxLBs" target="_blank" rel="noopener">PPT 소개</a>
                 </div>
 
@@ -220,7 +264,12 @@
             </div>
 
           </li>
-        </ul>
+            </ul>
+          </div>
+
+          <button class="slider-btn slider-next" type="button" aria-label="다음 프로젝트"><svg viewBox="0 0 48 96" aria-hidden="true"><path d="M12 8L38 48L12 88"/></svg></button>
+
+        </div>
 
       </div>
 
@@ -307,6 +356,7 @@
   <script src="js/modal.js" defer></script>
   <script src="js/hero.js" defer></script>
   <script src="js/projects.js" defer></script>
+  <script src="js/slider.js" defer></script>
   <script src="js/cursor.js" defer></script>
 
 </body>
